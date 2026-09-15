@@ -1,0 +1,9 @@
+{
+  "dryRun": true,
+  "dailyGreetLimit": 10,
+  "dailyBrowseLimit": 400,
+  "browseHardCap": 800,
+  "quietHours": { "start": "00:00", "end": "07:00" },
+  "greetIntervalSeconds": [45, 120],
+  "sessionMinutes": [45, 90]
+}

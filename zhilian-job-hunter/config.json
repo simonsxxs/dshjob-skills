@@ -1,0 +1,44 @@
+{
+  "webbridge": {
+    "daemon": "http://127.0.0.1:10086",
+    "session": "zhilian-job-hunter",
+    "group_title": "智联自动找工作",
+    "session_note": "正式跑用 zhilian-job-hunter;调试可用环境变量 ZL_WB_SESSION 临时覆盖 webbridge 会话,见 SKILL.md。",
+    "backend": "kimi",
+    "mcp_url": "http://127.0.0.1:12306/mcp",
+    "backend_note": "双后端(mcp-chrome-backend):kimi=默认,daemon 不可达时自动兜底切 mcp-chrome;mcp-chrome=强制走 fork 扩展(HTTP 12306,全调用带 tabId);kimi-only=禁兜底。环境变量 DSHJOB_WB_BACKEND 可临时覆盖。"
+  },
+  "mode": "dry_run",
+  "mode_note": "dry_run = 采集/草拟全落总账,一条消息都不发。greet.py dry 只读断言不点击,chat.py reply 只干跑打印(无 --send,代码里没有发送能力)。真发「先聊聊」/真回复需用户对智联单独明确授权后另行建设,不沿用 BOSS 授权。",
+  "limits_note": "本段是节奏闸门的唯一真源,guard.py 直接读这里。智联风控画像未实测(勘测 6 次导航零风控不代表没有),数值从严,改大前先读 SKILL.md「硬闸门」。",
+  "limits": {
+    "action_interval_sec_min": 20,
+    "action_interval_sec_max": 40,
+    "quiet_hours_start": 0,
+    "quiet_hours_end": 7,
+    "detail_samples_per_round": 3,
+    "scroll_screens_per_round": 10
+  },
+  "storage_note": "记录写哪里。本期唯一合法值 = board(写 job-board 统一总账 ~/.job-board/records.json,自动渲染 看板数据/求职看板.html)。不做 feishu/excel,改成别的值 store.py 会直接拒绝。",
+  "storage": {
+    "mode": "board"
+  },
+  "board": {
+    "path": "../job-board",
+    "note": "job-board skill 相对本 skill 的路径(跨 skill 只登记这一处)。总账在 ~/.job-board/records.json;浏览器锁 ~/.job-board/browser.lock(写屏幕阶段必须持有,读不需要)。测试用 JOB_BOARD_DIR 隔离。"
+  },
+  "persona": {
+    "path": "../job-persona",
+    "note": "job-persona skill 相对本 skill 的路径(跨 skill 只登记这一处)。人设档案唯一真源 ~/.job-persona/profile.json,经 persona.py CLI 读写(get/summary/completeness/set-resume/put)。"
+  },
+  "search_note": "搜索参数(首次使用填你自己的关键词与城市)。words=关键词;cities=城市名(城市码表见 scripts/zl_parse.py CITY_CODES,徐州=637 已实测;⚠️ 不带 jl 的 /jobs 是全国搜索不是默认城市站;新城市逐个实测补码,补码法:城市站首页读 state 的 cookieCity.id)。",
+  "search": {
+    "words": "",
+    "cities": "",
+    "match": "",
+    "exclude": ""
+  },
+  "allowed_hosts": [
+    "zhaopin.com"
+  ]
+}

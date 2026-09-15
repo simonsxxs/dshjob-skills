@@ -1,0 +1,30 @@
+{
+  "skill": "company-miner",
+  "mode": "dry_run",
+  "mode_note": "dry_run=只采集+匹配+打印报告,一条都不写总账。真落账双闸门:本值改 live 且 collect.py 加 --commit。",
+  "limits_note": "节奏闸门唯一真源,guard.py 直接读这里。公开渠道低频:单站点串行,最小间隔5秒,宁慢勿冲。",
+  "limits": {
+    "per_host_min_interval_sec": 5,
+    "round_interval_sec_min": 30,
+    "round_interval_sec_max": 90,
+    "max_pages_per_channel": 3,
+    "max_items_per_channel": 30,
+    "daily_new_jobs": 100,
+    "fetch_timeout_sec": 20,
+    "fetch_retries": 2,
+    "quiet_hours_start": 0,
+    "quiet_hours_end": 7
+  },
+  "storage_note": "唯一合法值=board(job-board 总账 ~/.job-board/records.json,自动渲染看板)。platform 统一记 web。",
+  "storage": { "mode": "board" },
+  "board": { "path": "../job-board", "note": "job-board skill 相对本技能的路径(跨 skill 只登记这一处)。测试用 JOB_BOARD_DIR 隔离。" },
+  "persona": { "path": "../job-persona", "note": "job-persona skill 相对本技能的路径。人设真源 ~/.job-persona/profile.json,经 persona.py CLI 读(summary/match-eval/keywords/contact-policy)。" },
+  "search_note": "留空=自动从人设派生(关键词=search_keywords.words,城市=expect.cities);填了以这里为准。",
+  "search": { "words": "", "cities": "", "exclude": "" },
+  "channels_note": "渠道开关。zhaopin/liepin 受各自 robots.txt 约束,脚本每轮先查 robots,禁抓即整渠道跳过并在报告写明原因。",
+  "channels": { "tencent": true, "zhaopin": true, "liepin": true, "weekly": true, "v2ex": true, "careers_mail": true },
+  "contact_note": "只收集公开邮箱/官方投递入口,写进新记录备注(仅创建时写,永不覆盖人工内容);不采HR个人手机号。",
+  "contact": { "max_emails_per_job": 2, "careers_paths": ["/careers", "/join", "/jobs", "/join-us"] },
+  "allowed_hosts": ["careers.tencent.com", "www.zhaopin.com", "sou.zhaopin.com", "www.liepin.com", "api.github.com", "github.com", "www.v2ex.com", "v2ex.com"],
+  "allowed_hosts_note": "httpget 域名后缀白名单;careers_mail 额外允许来源内容中出现的企业域名(单域名≤3路径,只GET,总上限10域名/轮)。"
+}

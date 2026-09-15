@@ -1,0 +1,76 @@
+{
+  "webbridge": {
+    "daemon": "http://127.0.0.1:10086",
+    "session": "boss-job-hunter",
+    "group_title": "BOSS自动找工作",
+    "backend": "kimi",
+    "mcp_url": "http://127.0.0.1:12306/mcp",
+    "backend_note": "双后端(mcp-chrome-backend):kimi=默认,daemon 不可达时自动兜底切 mcp-chrome;mcp-chrome=强制走 fork 扩展(HTTP 12306,全调用带 tabId);kimi-only=禁兜底。环境变量 DSHJOB_WB_BACKEND 可临时覆盖。"
+  },
+  "feishu": {
+    "note": "可选:仅当 storage.mode 改为 feishu 时才需要填。base_token 是你自己的飞书多维表格令牌(表格右上角「...」→ 更多 → 获取嵌入链接/AppID 中可取),表格会自动建/复用。留空则完全不用飞书。请勿使用他人的 token。",
+    "base_name": "",
+    "base_token": "",
+    "table_name": "",
+    "table_id": "",
+    "url": "",
+    "chat_table_name": "",
+    "chat_table_id": "",
+    "chat_view_id": "",
+    "chat_note": "沟通记录表(一会话一行,消息内容单元格累积更新);不配置飞书时可忽略本段",
+    "view_id": ""
+  },
+  "mode": "dry_run",
+  "mode_note": "dry_run = 只采集/筛选/拟稿并落总账,一条消息都不真发。真发需用户明确授权,详见 SKILL.md。",
+  "greet_mode": "button_only",
+  "greet_note": "button_only = 只点「立即沟通」,发出的是账号预设招呼语(内容不可定制,1 条/岗位);full = 再点「继续沟通」进聊天窗补发定制话术(2 条/岗位,第 1 条仍不可控)。改这个值前先读 SKILL.md 第 5.1 节。",
+  "greeting_preset_text": "您好，我对这个岗位很感兴趣，和我的职业方向比较吻合，希望能有机会和您进一步沟通。",
+  "limits_note": "本段是限额的唯一真源,guard.py 直接读这里。以下为安全默认值(来自真实事故校准:日浏览 1434 张卡曾被限制访问 3 天)。改大前先读 SKILL.md「硬闸门」与 references/risk-control.md,风险自负。",
+  "limits": {
+    "daily_browse": 400,
+    "daily_browse_hard_cap": 800,
+    "daily_greeting": 10,
+    "quiet_hours_start": 0,
+    "quiet_hours_end": 7,
+    "session_minutes_min": 45,
+    "session_minutes_max": 90,
+    "greeting_interval_sec_min": 45,
+    "greeting_interval_sec_max": 120,
+    "away_slowdown_minutes": 10,
+    "away_pause_minutes": 20,
+    "paging_fail_streak_limit": 4
+  },
+  "storage_note": "记录写哪里。mode=board(默认,写 job-board 统一总账 ~/.job-board/records.json,自动渲染 看板数据/求职看板.html)| feishu(写上方飞书表,需先填 token)| excel(本地 xlsx,需 openpyxl)。切换后端不迁移:历史记录留在旧后端。",
+  "storage": {
+    "mode": "board",
+    "excel_path": "~/.boss-job-hunter/BOSS求职记录.xlsx"
+  },
+  "board": {
+    "path": "../job-board",
+    "note": "job-board skill 相对本 skill 的路径(跨 skill 只登记这一处,搬家改这里)。总账在 ~/.job-board/records.json;浏览器锁 ~/.job-board/browser.lock(写屏幕阶段必须持有,读不需要)。"
+  },
+  "persona": {
+    "path": "../job-persona",
+    "note": "job-persona skill 相对本 skill 的路径(跨 skill 只登记这一处)。人设档案唯一真源 ~/.job-persona/profile.json;profile.py 是薄壳,经 persona.py CLI 读写。"
+  },
+  "flow_note": "流程衔接。after_greet=投递完成后动作: ask(默认,问一次)| auto_reply(直接进沟通回复链)| no(收工)。reply_send=回复发送确认: auto(全自动直发,高风险仍待人工)| confirm(每批确认一次)。",
+  "flow": {
+    "after_greet": "ask",
+    "reply_send": "confirm"
+  },
+  "resume_note": "简历来源。source=none(未配置)| local(用户给的文件,local_path 指向 txt/md)| boss_online(resume.py fetch 抓取 BOSS 在线简历)。简历全文落 profile.json 的 resume_text。",
+  "resume": {
+    "source": "none",
+    "local_path": ""
+  },
+  "search_note": "搜索参数(setup.py init 会引导填写)。words=搜索关键词(逗号分隔);cities=城市(中文);match=命中词(`,`=且,`|`=或);exclude=排除词。队列构建从这里读,不用每次重新给。",
+  "search": {
+    "words": "",
+    "cities": "",
+    "match": "",
+    "exclude": ""
+  },
+  "allowed_hosts": [
+    "zhipin.com"
+  ]
+}
